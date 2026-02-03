@@ -28,41 +28,39 @@ Rift Scout is a Next.js web application that generates real-time scouting report
 
 ### Prerequisites
 
-- Node.js 18+
-- A Riot Games API Key ([Get one here](https://developer.riotgames.com/))
-- (Optional) GRID API Key for pro player data
+- Docker and Docker Compose
+- A GRID API Key for pro player data
+- (Optional) Riot Games API Key ([Get one here](https://developer.riotgames.com/))
 
 ### Installation
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/rift-scout.git
+git clone https://github.com/GasWanted/rift-scout.git
 cd rift-scout
 ```
 
-2. Install dependencies:
+2. Create your environment file:
 ```bash
-npm install
+cp .env.example .env
 ```
 
-3. Create your environment file:
-```bash
-cp .env.example .env.local
+3. Add your API keys to `.env`:
 ```
-
-4. Add your API keys to `.env.local`:
-```
-RIOT_API_KEY=RGAPI-your-key-here
 GRID_API_KEY=your-grid-api-key-here
-NEXT_PUBLIC_DEFAULT_REGION=na1
+RIOT_API_KEY=RGAPI-your-key-here
 ```
 
-5. Start the development server:
+4. Start the app:
 ```bash
-npm run dev
+docker compose up -d
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000) in your browser
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+The app runs two services:
+- **app**: The main Next.js application
+- **indexer**: Background worker that refreshes pro play tournament data hourly
 
 ## Usage
 
